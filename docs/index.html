@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101311" />
+    <meta
+      name="description"
+      content="Explore the seven walls of the Vault of the Adepti in an independent historical reconstruction."
+    />
+    <title>ABIEGNUS · The Vault of the Adepti</title>
+    <script type="module" crossorigin src="./assets/index-JEjZPIZo-guided3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dv8Ov9BW.css">
+    <style>
+      .compass#plan{display:flex;flex-direction:column;align-items:center;gap:2px;font:10px Inter,Arial,sans-serif}
+      #plan svg{width:64px;height:64px;overflow:visible}
+      #plan text{fill:#faf0d9;font:9px Georgia,serif;text-anchor:middle;dominant-baseline:middle;opacity:.75}
+      #plan line{stroke-width:5;stroke-linecap:round;opacity:.45;transition:opacity .2s,stroke-width .2s}
+      #plan line.on{opacity:1;stroke-width:9}
+      #plan circle{fill:var(--gold)}
+      #plan-label{color:#faf0d9;letter-spacing:.08em;text-transform:uppercase;font-size:9px}
+      #about{max-width:1100px;margin:10px 0 60px}
+      #about h2{font-family:Georgia,serif;font-weight:400;margin:.4rem 0 1rem}
+      #about .lede{font-size:1.02rem;line-height:1.65;color:#d4d8cc;max-width:72ch;margin:0 0 28px}
+      #about .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+      #about figure{margin:0;padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:3px}
+      #about blockquote{margin:0 0 12px;font-family:Georgia,serif;font-size:1.02rem;line-height:1.6;color:var(--ink)}
+      #about figcaption{font-size:.78rem;line-height:1.5;color:var(--muted)}
+      #about figcaption a{color:var(--gold)}
+      #about .listen{margin:0 0 28px;padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-radius:3px;max-width:860px}
+      #about .listen figcaption{font-size:.95rem;color:#d4d8cc;margin-bottom:12px}
+      #about .listen strong{font-family:Georgia,serif;font-weight:400;font-size:1.15rem;color:var(--ink)}
+      #about .listen audio{width:100%}
+      .mode-box{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:440px}
+      #mode-hint{margin:0;font-size:.82rem;line-height:1.45;color:var(--muted);text-align:right}
+      #mode-hint button{font:inherit;color:var(--gold);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+      @media(max-width:700px){.mode-box{align-items:flex-start;max-width:none}#mode-hint{text-align:left}}
+      .prov{position:relative}
+      #prov-btn .info{display:inline-block;box-sizing:border-box;text-align:center;line-height:13px;width:15px;height:15px;padding:0;margin-left:5px;border:1px solid currentColor;border-radius:50%;font-family:Georgia,serif;font-style:italic;font-size:.66rem;letter-spacing:0;text-transform:none;vertical-align:1px}
+      #prov-btn{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:4px 0;cursor:pointer}
+      #prov-btn:hover,#prov-btn[aria-expanded=true]{color:var(--gold)}
+      #prov-pop{position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;width:min(380px,calc(100vw - 32px));padding:14px 16px;background:var(--surface,#1d211a);border:1px solid var(--border);border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.45);text-transform:none;letter-spacing:0;font-weight:400;font-size:.85rem;line-height:1.5;color:#d4d8cc}
+      #prov-pop p{margin:0 0 8px}#prov-pop p:last-child{margin:0}
+      #prov-pop b{color:var(--ink);font-weight:600}
+      #sq-tip{position:absolute;z-index:4;pointer-events:none;padding:5px 9px;border-radius:3px;background:rgba(0,0,0,.72);color:#efe9da;font-size:.78rem;line-height:1.35;white-space:nowrap;transform:translate(14px,14px)}
+      #sq-tip small{display:block;color:#b8b4a6;font-size:.7rem}
+      .controls.used>span{display:none}
+      #hints-back{display:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:none;color:var(--muted);font-size:.75rem;cursor:pointer;padding:0;margin-right:auto}
+      .controls.used #hints-back{display:inline-block}
+      .intro .sub{margin:10px 0 0;max-width:620px;font-size:1.02rem;line-height:1.55;color:#cfd3c6}
+      #facing-sub{display:block;font-size:.72rem;letter-spacing:.06em;color:#d8d2bf;margin-top:2px}
+      #plan{pointer-events:auto}
+      #plan .hit{stroke:transparent;stroke-width:16;cursor:pointer;opacity:1}
+      #plan .hit:focus{outline:none}#plan .hit:focus-visible{stroke:rgba(241,205,131,.35)}
+      .plan-vert{display:flex;gap:4px;margin-top:3px}
+      .plan-vert button{font:9px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#faf0d9;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);border-radius:2px;padding:2px 5px;cursor:pointer}
+      .plan-vert button:hover{border-color:var(--gold)}
+      .landmarks{margin:14px 0 18px;padding:12px 14px;border:1px solid var(--border);border-radius:3px}
+      .landmarks h3{margin:0 0 8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+      .landmarks ol{margin:0;padding-left:20px;display:grid;gap:6px}
+      .landmarks button{font:inherit;text-align:left;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(241,205,131,.5)}
+      .landmarks span{color:var(--muted);font-size:.85rem}
+      #about .begin-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 12px}
+      #med-begin{font:inherit;font-size:.95rem;padding:8px 16px;border-radius:3px;border:1px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+      #med-begin:hover{background:var(--gold);color:#000}
+      #about .begin-row label{font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+      #med-chip{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;padding:6px 12px;border-radius:20px;background:rgba(0,0,0,.55);color:#e8e4d8;font-size:.8rem;border:1px solid rgba(255,255,255,.15)}
+      #med-chip button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0 2px}
+      #about .credit{font-size:.75rem;color:var(--muted);margin:10px 0 0}
+      #about .credit a{color:var(--gold)}
+      @media(max-width:480px){.brand{letter-spacing:.1em}.bar{gap:.6rem}nav{gap:.5rem}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="#vault"
+          ><span data-icon="seal"></span>ABIEGNUS</a
+        >
+        <nav aria-label="Main">
+          <button data-page="vault" aria-current="page">Vault</button
+          ><button data-page="journal">Journal <span id="count"></span></button
+          ><button data-page="sources">Sources</button>
+        </nav>
+        <button
+          class="settings"
+          id="settings"
+          aria-label="Settings"
+          title="Settings"
+        >
+          <span data-icon="sliders"></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="vault">
+        <div class="intro">
+          <div>
+            <div class="eyebrow"><i></i> Interactive reconstruction</div>
+            <h1>The Vault of the Adepti</h1>
+            <p class="sub">Stand inside the seven-sided tomb of Christian Rosenkreutz, as the Golden Dawn built it for initiation. Explore its 280 wall squares at your own pace, or take a 12-minute guided meditation round all seven walls.</p>
+          </div>
+          <div class="mode-box"><div id="modes" aria-label="Exploration mode">
+            <button data-mode="journey" aria-pressed="true">Journey</button
+            ><button data-mode="study" aria-pressed="false">Study</button
+            ><button data-mode="quiet" aria-pressed="false">
+              Contemplation
+            </button>
+          </div><p id="mode-hint" aria-live="polite"></p></div>
+        </div>
+        <div class="spread">
+          <div class="viewport-column">
+            <div class="frame">
+              <canvas
+                tabindex="0"
+                id="room"
+                aria-label="Interactive Vault. Drag to look, W A S D to walk, arrow keys to turn. Use Browse squares for a keyboard-accessible index."
+              ></canvas>
+              <div class="camera-label"><i></i> Chamber view</div>
+              <div id="sq-tip" hidden></div>
+              <div id="med-chip" hidden><button type="button" id="med-toggle" aria-label="Pause meditation">❚❚</button><span id="med-time">0:00 / 12:00</span><button type="button" id="med-stop" aria-label="Stop meditation">✕</button></div>
+              <button
+                class="expand"
+                id="expand"
+                aria-label="Expand chamber view"
+                title="Expand chamber view"
+              >
+                ⛶
+              </button>
+              <div class="view-bottom">
+                <div class="wallmark">
+                  <span class="eyebrow">Facing</span
+                  ><strong id="facing">East corner</strong><span id="facing-sub"></span>
+                </div>
+                <div class="compass" id="plan" title="Plan of the Vault after Westcott (Flying Roll XVII): the door is Venus in the West; Mars and Jupiter meet at the Eastern corner.">
+                  <svg viewBox="-50 -50 100 100" aria-hidden="true"><g id="plan-walls"></g>
+                    <text x="0" y="-38">N</text><text x="40" y="3">E</text><text x="0" y="45">S</text><text x="-40" y="3">W</text></svg>
+                  <span id="plan-label">Plan</span><span class="plan-vert"><button type="button" id="look-up" aria-label="Look up at the ceiling">▲ Ceiling</button><button type="button" id="look-down" aria-label="Look down at the floor">▼ Floor</button></span>
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <span><b>↔</b> Drag to look</span
+              ><span class="keyboard-hint"
+                ><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+              ><span class="touch-hint">Two fingers to walk</span
+              ><button type="button" id="hints-back" aria-label="Show movement hints" title="Show movement hints">?</button><button id="browse">
+                <span data-icon="grid"></span> Browse squares
+              </button>
+            </div>
+          </div>
+          <aside id="folio" aria-label="Field guide"></aside>
+        </div>
+        <div class="foot">
+          <div class="prov"><button type="button" id="prov-btn" aria-expanded="false" aria-controls="prov-pop"><i></i> Provisional reconstruction <span class="info" aria-hidden="true">i</span></button><div id="prov-pop" hidden><p><b>What is checked:</b> where every square sits. The positions follow Westcott's rules in Flying Roll XVII, rule by rule.</p><p><b>What is estimated:</b> the square colours, read from a later printed plate whose edition is unconfirmed. The Spirit squares are the exception: the Roll gives them as black on white.</p><p><b>Still provisional:</b> some floor and ceiling names, and the altar.</p><p>Click any square to see its own record: where its position and colour come from.</p></div></div
+          ><button data-page="sources">Evidence &amp; sources ↗</button>
+        </div>
+        <article id="about" aria-labelledby="about-title">
+          <div class="eyebrow"><i></i> What this is</div>
+          <h2 id="about-title">The tomb of Christian Rosenkreutz</h2>
+          <p class="lede">In 1614 an anonymous pamphlet, the <cite>Fama Fraternitatis</cite>, told of a secret brotherhood that found the hidden tomb of its founder, Christian Rosenkreutz, 120 years after he was buried. In the 1890s the Hermetic Order of the Golden Dawn built that tomb as a ritual room, the Vault of the Adepti, where members were admitted to the Adeptus Minor grade (5°=6°). ABIEGNUS rebuilds it from the texts and diagrams that survive. The squares sit where Westcott's rules put them. The colours are estimated from a later printed plate, and anything not yet checked against a plate is marked provisional.</p>
+          <figure class="listen">
+            <figcaption><strong>A meditation in the Vault</strong> · 12 minutes. Through the door, round the seven walls in Westcott's rainbow order starting at Venus, then up to the white ceiling and down to the black floor. Press Begin and the view turns with the voice; best with headphones.</figcaption>
+            <div class="begin-row"><button type="button" id="med-begin">Begin in the Vault ›</button><label><input type="checkbox" id="med-guide" checked> Turn the view with the voice</label></div>
+            <audio id="med-audio" controls preload="none" src="./audio/vault-meditation.mp3"></audio>
+            <p class="credit">Voice: <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs</a> (“AImee”). Music generated in code: a low C drone, with one note for each wall taken from the colour-to-note scale (red C, orange D, yellow E, green F, blue G, indigo A, violet B) and a bell at each turn. The quoted lines come from the <cite>Fama</cite> and <cite>The Equinox</cite>; the guidance between them is new.</p>
+          </figure>
+          <div class="quotes">
+            <figure>
+              <blockquote>In the morning following we opened the door, and there appeared to our sight a Vault of seven sides and corners, every side five foot broad, and the height of eight foot; Although the Sun never shined in this Vault, nevertheless it was enlightned with another sun, which had learned this from the Sun, and was scituated in the upper part in the Center of the sieling; in the midst, in stead of a Tomb-stone, was a round Altar covered over with a plate of brass…</blockquote>
+              <figcaption><a href="https://en.wikisource.org/wiki/The_Fame_and_Confession_of_the_Fraternity_of_R._C./Fama_Fraternitatis" target="_blank" rel="noopener noreferrer"><cite>Fama Fraternitatis</cite></a>, 1614, in Thomas Vaughan's English translation, 1652</figcaption>
+            </figure>
+            <figure>
+              <blockquote>…every side or wall is parted into ten squares, every one with their several figures and sentences…</blockquote>
+              <figcaption><cite>Fama Fraternitatis</cite>, 1614 (Vaughan, 1652)</figcaption>
+            </figure>
+            <figure>
+              <blockquote>The Vault itself represents the tomb of Osiris Onnophris, the Justified One. Its seven sides the seven lower Sephiroth, the seven days of Creation, and the seven Palaces. It is situated in the centre of the Earth, in the Mountain of the Caverns, the Mystic Mountain of Abiegnus.</blockquote>
+              <figcaption><a href="https://keepsilence.org/the-equinox/1.3/the-temple-of-solomon-the-king-part-3.pdf" target="_blank" rel="noopener noreferrer"><cite>The Equinox</cite> I(3)</a>, March 1910, “The Temple of Solomon the King”: the Adeptus Minor ritual, published in Crowley's journal</figcaption>
+            </figure>
+            <figure>
+              <blockquote>Upon each side of the vault are forty squares, five vertical series and eight horizontal, the whole being symbolically 5′ x 8′. … Besides the Ten Sephiroth, there are the following: There are the Four Kerubim, Three Alchemical Principles, Three Elements, Seven Planets, Twelve Zodiacal Signs, One Wheel of the Spirit — thus 40 in all.</blockquote>
+              <figcaption><a href="https://hermeticgoldendawn.org/the-flying-rolls/flying-roll-xvii/" target="_blank" rel="noopener noreferrer">Flying Roll XVII, “The Symbolism of the Seven Sides”</a>, W. Wynn Westcott, 17 August 1893</figcaption>
+            </figure>
+            <figure>
+              <blockquote>The Spirit Wheel is on every side and always in the centre, and is always depicted unchanged in black upon white.</blockquote>
+              <figcaption>Westcott, Flying Roll XVII, 1893</figcaption>
+            </figure>
+            <figure>
+              <blockquote>The planets are in the order of the Rainbow colours… He faces Venus in the West, the Evening Star, which represents the entry of the Candidate who has toiled all day until the evening.</blockquote>
+              <figcaption>Westcott, Flying Roll XVII, 1893: the Chief Adept stands at the Eastern corner, facing the door</figcaption>
+            </figure>
+            <figure>
+              <blockquote>The Vault consists of three principal parts: (1) The Ceiling, a brilliant white. (2) The Heptagonal walls, of seven colours. (3) The Floor, chiefly black. … “But the Whiteness above shineth the brighter for the Blackness which is beneath, and thus mayest thou at length comprehend that even the evil helpeth forward the good.”</blockquote>
+              <figcaption><cite>The Equinox</cite> I(3), 1910, pp. 221–222</figcaption>
+            </figure>
+            <figure>
+              <blockquote>Post centum viginti annos patebo.</blockquote>
+              <figcaption>“After a hundred and twenty years I shall open”: written on the door of the Vault, and spoken by the Chief Adept as he closes it. <cite>The Equinox</cite> I(3), 1910</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+      <section id="secondary" hidden></section>
+    </main>
+    <dialog id="dialog" aria-label="Vault field guide">
+      <div class="dialog-top">
+        <span class="eyebrow">Abiegnus / Field guide</span
+        ><button id="dismiss" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div role="status" id="status" class="sr"></div>
+    <script>
+      // Plan of the seven walls after Westcott, Flying Roll XVII (1893): the planets run in rainbow
+      // order round the heptagon, the two ends meeting at the Eastern corner; Venus, the door, is West.
+      (function () {
+        var walls = [["venus","Venus","W","#2f9c5a"],["mercury","Mercury","NW","#f5d329"],["sun","Sun","N","#f28a24"],
+          ["mars","Mars","NE","#d52d2d"],["jupiter","Jupiter","SE","#9a5cc6"],["saturn","Saturn","S","#6a5fd0"],["moon","Moon","SW","#3d72dc"]];
+        var g = document.getElementById("plan-walls"), label = document.getElementById("plan-label"), ns = "http://www.w3.org/2000/svg", R = 30, step = 360 / 7;
+        function pt(b) { var r = b * Math.PI / 180; return [R * Math.sin(r), -R * Math.cos(r)]; }
+        walls.forEach(function (w, i) {
+          var mid = 270 + i * step, a = pt(mid - step / 2), b = pt(mid + step / 2), l = document.createElementNS(ns, "line");
+          l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]);
+          l.setAttribute("stroke", w[3]); l.id = "plan-" + w[0]; g.appendChild(l);
+        });
+        var east = pt(90), c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", east[0]); c.setAttribute("cy", east[1]); c.setAttribute("r", 3); g.appendChild(c);
+        var dirs = { W: "West", NW: "North-west", N: "North", NE: "North-east", SE: "South-east", S: "South", SW: "South-west" };
+        var colours = { venus: "green", mercury: "yellow", sun: "orange", mars: "red", jupiter: "violet", saturn: "indigo", moon: "blue" };
+        walls.forEach(function (w, i) {
+          var src = document.getElementById("plan-" + w[0]), hit = src.cloneNode();
+          hit.removeAttribute("id"); hit.setAttribute("class", "hit"); hit.setAttribute("tabindex", "0"); hit.setAttribute("role", "button");
+          hit.setAttribute("aria-label", "Turn to the " + w[1] + " wall (" + dirs[w[2]] + ", " + colours[w[0]] + ")");
+          var t = document.createElementNS(ns, "title"); t.textContent = w[1] + " wall · " + colours[w[0]]; hit.appendChild(t);
+          function go() { window.__vaultGo && window.__vaultGo(w[0]); }
+          hit.addEventListener("click", go);
+          hit.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+          g.appendChild(hit);
+        });
+        document.getElementById("look-up").onclick = function () { window.__vaultGo && window.__vaultGo("up"); };
+        document.getElementById("look-down").onclick = function () { window.__vaultGo && window.__vaultGo("down"); };
+        function update() {
+          var key = (document.getElementById("facing").textContent || "").trim().split(" ")[0].toLowerCase(), hit = null;
+          walls.forEach(function (w) { var on = w[0] === key; document.getElementById("plan-" + w[0]).classList.toggle("on", on); if (on) hit = w; });
+          label.textContent = hit ? hit[1] + " · " + hit[2] : "East corner";
+          document.getElementById("facing-sub").textContent = hit ? dirs[hit[2]] + " · " + colours[hit[0]] : "";
+        }
+        new MutationObserver(update).observe(document.getElementById("facing"), { childList: true, characterData: true, subtree: true });
+        update();
+      })();
+    </script>
+
+    <script>
+      // UI aids: mode caption, provisional popover, hover labels on squares, hints that leave after first use.
+      (function () {
+        var hint = document.getElementById("mode-hint");
+        var text = {
+          journey: "Journey: short guided visits. The field guide says where to look and what to note.",
+          study: "Study: click any square on the walls, or use Browse squares, to read where its place and colour come from.",
+          quiet: "Contemplation: just the room, with the panels hidden. Look around freely, or <button type=\"button\" id=\"hint-begin\">begin the 12-minute guided meditation</button>; the view turns with the voice."
+        };
+        function mode() { var b = document.querySelector('#modes [aria-pressed="true"]'); return b ? b.dataset.mode : "journey"; }
+        function showHint() { hint.innerHTML = text[mode()] || "";
+          var hb = document.getElementById("hint-begin"); if (hb) hb.onclick = function () { document.getElementById("med-begin").click(); }; }
+        document.querySelectorAll("#modes [data-mode]").forEach(function (b) {
+          new MutationObserver(showHint).observe(b, { attributes: true, attributeFilter: ["aria-pressed"] }); });
+        showHint();
+
+        var pb = document.getElementById("prov-btn"), pop = document.getElementById("prov-pop");
+        function setPop(open) { pop.hidden = !open; pb.setAttribute("aria-expanded", String(open)); }
+        pb.onclick = function (e) { e.stopPropagation(); setPop(pop.hidden); };
+        document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target)) setPop(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setPop(false); });
+
+        var room = document.getElementById("room"), tip = document.getElementById("sq-tip"), frame = room.closest(".frame");
+        var fine = matchMedia("(hover: hover) and (pointer: fine)").matches, down = false, pending = null;
+        room.addEventListener("pointerdown", function () { down = true; tip.hidden = true; });
+        window.addEventListener("pointerup", function () { down = false; });
+        room.addEventListener("pointerleave", function () { tip.hidden = true; });
+        if (fine) room.addEventListener("pointermove", function (e) {
+          if (down || mode() === "quiet" || !window.__vault || !window.__vault.pick || document.pointerLockElement) { tip.hidden = true; return; }
+          if (pending) return;
+          pending = requestAnimationFrame(function () { pending = null;
+            var r = window.__vault.pick(e.clientX, e.clientY);
+            if (!r) { tip.hidden = true; room.style.cursor = ""; return; }
+            var fr = frame.getBoundingClientRect();
+            tip.innerHTML = "";
+            tip.appendChild(document.createTextNode((r.symbol ? r.symbol + " " : "") + r.glyph));
+            var sm = document.createElement("small"); sm.textContent = r.wall + " wall · row " + r.row + ", column " + r.column + " · click to read"; tip.appendChild(sm);
+            var x = e.clientX - fr.left, y = e.clientY - fr.top;
+            tip.style.left = Math.min(x, fr.width - 260) + "px"; tip.style.top = Math.min(y, fr.height - 60) + "px";
+            tip.hidden = false; room.style.cursor = "pointer";
+          });
+        });
+
+        // Smooth turns for the plan, the ceiling/floor buttons and the landmarks.
+        var TAU = Math.PI * 2, reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches, anim = null;
+        function wrap(a) { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; }
+        function poseFor(pos, tgt) { var dx = tgt[0]-pos[0], dy = tgt[1]-pos[1], dz = tgt[2]-pos[2];
+          return { pos: pos.slice(), yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }; }
+        function setPose(p) { var cy = Math.cos(p.pitch);
+          window.__vault.pose(p.pos[0], p.pos[1], p.pos[2], p.pos[0] - Math.sin(p.yaw)*cy, p.pos[1] + Math.sin(p.pitch), p.pos[2] - Math.cos(p.yaw)*cy); }
+        window.__vaultGo = function (where) {
+          var V = window.__vault; if (!V) return;
+          var from = V.getPose(), to;
+          if (where === "up" || where === "down") to = { pos: [0, 1.26, 0], yaw: from.yaw, pitch: where === "up" ? 1.35 : -1.35 };
+          else if (where === "altar") to = { pos: from.pos[0] || from.pos[2] ? [from.pos[0]*.9, 1.5, from.pos[2]*.9] : [-1, 1.5, 0], yaw: 0, pitch: 0, look: [0, .85, 0] };
+          else { var w = V.wallPose(where); if (!w) return; to = poseFor(w.pos, w.target); }
+          if (to.look) { var lp = poseFor(to.pos, to.look); to.yaw = lp.yaw; to.pitch = lp.pitch; }
+          var dy = wrap(to.yaw - from.yaw), t0 = performance.now(), d = reduceM ? 1 : 1400;
+          if (anim) cancelAnimationFrame(anim);
+          (function step(now) { var k = Math.min(1, (now - t0) / d), e = k*k*(3-2*k);
+            setPose({ pos: [0,1,2].map(function (j) { return from.pos[j] + (to.pos[j]-from.pos[j])*e; }), yaw: from.yaw + dy*e, pitch: from.pitch + (to.pitch-from.pitch)*e });
+            anim = k < 1 ? requestAnimationFrame(step) : null; })(t0);
+        };
+        room.addEventListener("pointerdown", function () { if (anim) { cancelAnimationFrame(anim); anim = null; } });
+
+        // "Start here" landmarks at the top of Browse squares.
+        var dlg = document.getElementById("dialog"), body = document.getElementById("dialog-body");
+        new MutationObserver(function () {
+          if (!body.querySelector("#wall") || body.querySelector(".landmarks")) return;
+          var box = document.createElement("div"); box.className = "landmarks";
+          box.innerHTML = '<h3>Start here</h3><ol>' +
+            '<li><button type="button" data-lm="door">The door: the Venus wall</button> <span>West, green. The way in.</span></li>' +
+            '<li><button type="button" data-lm="spirit">The Spirit wheel</button> <span>The white square at the top centre of every wall.</span></li>' +
+            '<li><button type="button" data-lm="altar">The round altar</button> <span>The centre of the room (provisional).</span></li></ol>';
+          var h2 = body.querySelector("h2"); h2 ? h2.after(box) : body.prepend(box);
+          box.addEventListener("click", function (e) {
+            var b = e.target.closest("[data-lm]"); if (!b) return;
+            if (b.dataset.lm === "spirit") { window.__vaultOpen && window.__vaultOpen("venus-r1c3"); return; }
+            dlg.close(); window.__vaultGo(b.dataset.lm === "door" ? "venus" : "altar");
+          });
+        }).observe(body, { childList: true });
+
+        var controls = document.querySelector(".controls"), moved = 0;
+        try { if (localStorage.getItem("abiegnus-hints-used")) controls.classList.add("used"); } catch (e) {}
+        function used() { controls.classList.add("used"); try { localStorage.setItem("abiegnus-hints-used", "1"); } catch (e) {} }
+        room.addEventListener("pointermove", function (e) { if (down && ++moved > 12) used(); });
+        room.addEventListener("keydown", function (e) { if (/^(Key[WASD]|Arrow)/.test(e.code)) used(); });
+        document.getElementById("hints-back").onclick = function () { controls.classList.remove("used"); moved = 0;
+          try { localStorage.removeItem("abiegnus-hints-used"); } catch (e) {} };
+      })();
+    </script>
+    <script>
+      // Guided meditation: the camera follows the voice. Cue times come from the mix (clip starts
+      // 12/80/155/230/305/380/455/530/606 s) plus word timings inside the opening and closing clips.
+      (function () {
+        var audio = document.getElementById("med-audio"), guide = document.getElementById("med-guide");
+        var chip = document.getElementById("med-chip"), tog = document.getElementById("med-toggle"), tm = document.getElementById("med-time");
+        var EYE = 1.26, TAU = Math.PI * 2, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function V() { return window.__vault; }
+        function dirPose(pos, tgt) { var dx = tgt[0]-pos[0], dy = tgt[1]-pos[1], dz = tgt[2]-pos[2];
+          return { pos: pos.slice(), yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)) }; }
+        function wall(id) { var w = V().wallPose(id); return dirPose(w.pos, w.target); }
+        function door() { var w = V().wallPose("venus"), x = w.target[0], z = w.target[2];
+          return dirPose([x*.8, EYE, z*.8], [-x, EYE, -z]); }
+        function centre(p, pitch) { return { pos: [0, EYE, 0], yaw: p.yaw, pitch: pitch }; }
+        // [time, duration, function(current pose) -> target pose, spin]
+        var cues = [
+          [0, 3, function () { return door(); }],
+          [46.8, 9, function (c) { return { pos: [0, EYE, 0], yaw: c.yaw, pitch: 0 }; }],   // "Step inside."
+          [80, 6, function () { return wall("venus"); }],
+          [155, 6, function () { return wall("mercury"); }],
+          [230, 6, function () { return wall("sun"); }],
+          [305, 6, function () { return wall("mars"); }],
+          [380, 7, function () { return wall("jupiter"); }],
+          [455, 6, function () { return wall("saturn"); }],
+          [530, 6, function () { return wall("moon"); }],
+          [606.3, 3, function (c) { return centre(c, 1.35); }],       // "Now look up"
+          [610.4, 3.5, function (c) { return centre(c, -1.35); }],    // "Look down"
+          [619.2, 4, function (c) { return centre(c, 0); }],          // "between that light and that darkness"
+          [622.9, 16, function () { return centre(wall("venus"), 0); }, true] // "all around you": one slow turn
+        ];
+        var idx = -1, tw = null;
+        function cueAt(t) { var i = -1; for (var k = 0; k < cues.length; k++) if (t >= cues[k][0]) i = k; return i; }
+        function wrap(a) { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return a; }
+        function apply(p) { var cy = Math.cos(p.pitch);
+          V().pose(p.pos[0], p.pos[1], p.pos[2], p.pos[0] - Math.sin(p.yaw)*cy, p.pos[1] + Math.sin(p.pitch), p.pos[2] - Math.cos(p.yaw)*cy); }
+        function run(i, dur) {
+          var c = cues[i], from = V().getPose(), to = c[2](from), dy = wrap(to.yaw - from.yaw);
+          if (c[3] && dur > 2) dy += dy >= 0 ? TAU : -TAU;
+          if (reduce) dur = Math.min(dur, .6);
+          tw = { t0: performance.now(), d: dur*1000, from: from, to: to, dy: dy };
+        }
+        function frame() {
+          if (V() && guide.checked && !audio.paused) {
+            var i = cueAt(audio.currentTime);
+            if (i !== idx) { var late = audio.currentTime - (cues[i] ? cues[i][0] : 0); idx = i;
+              if (i >= 0) run(i, late > 1.5 ? 1.5 : cues[i][1]); }
+            if (tw) { var k = Math.min(1, (performance.now() - tw.t0) / tw.d), e = k*k*(3-2*k), f = tw.from, t = tw.to;
+              apply({ pos: [0,1,2].map(function (j) { return f.pos[j] + (t.pos[j]-f.pos[j])*e; }),
+                      yaw: f.yaw + tw.dy*e, pitch: f.pitch + (t.pitch-f.pitch)*e });
+              if (k >= 1) tw = null; }
+          }
+          var s = Math.floor(audio.currentTime || 0);
+          tm.textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") + " / 12:00";
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        audio.addEventListener("seeked", function () { idx = -2; tw = null; });
+        audio.addEventListener("play", function () { idx = -2; chip.hidden = false; tog.textContent = "❚❚"; tog.setAttribute("aria-label","Pause meditation"); });
+        audio.addEventListener("pause", function () { tog.textContent = "▶"; tog.setAttribute("aria-label","Resume meditation"); });
+        audio.addEventListener("ended", function () { chip.hidden = true; });
+        guide.addEventListener("change", function () { idx = -2; tw = null; });
+        // dragging or keys take the view back until the next cue
+        var room = document.getElementById("room");
+        ["pointerdown","keydown","wheel"].forEach(function (ev) { room.addEventListener(ev, function () { tw = null; }); });
+        tog.onclick = function () { audio.paused ? audio.play() : audio.pause(); };
+        document.getElementById("med-stop").onclick = function () { audio.pause(); audio.currentTime = 0; chip.hidden = true; };
+        document.getElementById("med-begin").onclick = function () {
+          var q = document.querySelector('[data-mode="quiet"]'); if (q) q.click();
+          guide.checked = true; audio.currentTime = 0; audio.play();
+          document.getElementById("vault").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        };
+      })();
+    </script>
+  </body>
+</html>
